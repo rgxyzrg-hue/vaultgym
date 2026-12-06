@@ -28,6 +28,19 @@ const HOURS = { 0: [6, 12], 1: [5.5, 22], 2: [5.5, 22], 3: [5.5, 22], 4: [5.5, 2
   $$('#hours tr').forEach(tr => { const r = tr.dataset.d; if ((r === '0' && d === 0) || (r === '1-6' && d > 0)) tr.classList.add('today'); });
 })();
 
+// phone hero slideshow
+(function () {
+  const imgs = $$('.hero-slides img'), dots = $$('.hs-dots i');
+  if (!imgs.length) return;
+  let i = 0;
+  setInterval(() => {
+    if (getComputedStyle($('.hero-slides')).display === 'none') return;
+    imgs[i].classList.remove('on'); dots[i].classList.remove('on');
+    i = (i + 1) % imgs.length;
+    imgs[i].classList.add('on'); dots[i].classList.add('on');
+  }, 3200);
+})();
+
 // zones
 const ZONES = [
   { t: 'Strength floor', img: 'img/g-floor.webp', p: 'A long rubber-floored hall lit by hexagon lights and blue-edged mirrors, with plate-loaded machines, racks and benches.', l: ['Plate-loaded leg press and hack machines', 'Power racks, Smith machine, flat and incline benches', 'Pro Ultimate bumper plates', 'Mirrors the full length of the floor'] },
